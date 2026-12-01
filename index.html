@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081a34">
+<title>Planejamento Tributário · WAC Cirurgias</title>
+<link rel="stylesheet" href="painel_tributario.css">
+<link rel="stylesheet" href="client_final.css">
+<script src="three.global.js" defer></script><script src="painel_tributario.js" defer></script><script src="meeting_chart_3d.js" defer></script><script src="client_final.js" defer></script>
+</head>
+<body data-slide="empresa">
+
+<header class="masthead">
+  <a class="brand" href="#empresa">
+    <span class="brand-badge">ESTRATÉGIA FISCAL</span>
+    <span class="brand-name">PLANEJAMENTO TRIBUTÁRIO</span>
+  </a>
+  <nav class="section-nav" aria-label="Navegação da apresentação">
+    <a href="#empresa" aria-current="page">1. Empresa & Atividades</a>
+    <a href="#tributacao">2. Comparativo</a>
+    <a href="#tributos">3. Composição</a>
+    <a href="#alternativas">4. Impacto no Caixa</a>
+    <a href="#oportunidades">5. Oportunidades</a>
+    <a href="#atuacao">6. Planejamento</a>
+    <a href="#legislacao">7. Legislação</a>
+  </nav>
+</header>
+
+<main class="page-width">
+
+  <!-- SLIDE 1: EMPRESA E CNAES -->
+  <section id="empresa" class="presentation-slide company-slide" data-slide><div class="company-identity"><h1 class="companywordmark">WAC<span>.</span></h1><p class="company-description">Cirurgias plásticas e consultas médicas.</p><div class="company-data"><div><span>CNPJ</span><strong>68.975.855/0001-71</strong></div><div><span>Localização</span><strong>Anápolis · GO</strong></div></div><div class="company-annexes"><div><strong>Lucro Presumido</strong><span>Regime atual da WAC</span></div><div><strong>Simples Nacional</strong><span>Cenário comparativo</span></div></div></div><div class="company-cnae"><h2>Atividades apuradas</h2><div class="registered-cnae"><span>3 NFS-e</span><strong>Cirurgias</strong><p>R$ 47.940,00 · código municipal 8630501</p></div><div class="registered-cnae"><span>2 NFS-e</span><strong>Consultas médicas</strong><p>R$ 600,00 · código municipal 8630503</p></div><div class="registered-cnae"><span>NOVEMBRO/2026</span><strong>R$ 48.540,00</strong><p>Receita total · 5 NFS-e válidas</p></div></div></section>
+
+  <!-- SLIDE 2: COMPARATIVO DE RECOLHIMENTO -->
+  <div class="page-title" hidden><h1>Comparativo de Desembolso Tributário</h1><p>WAC Cirurgias · Novembro/2026 · Anápolis / GO</p><div class="company-meta"><span>Mesmo faturamento nos dois regimes</span><span id="annexContext">Anexo V · referência WC</span></div></div>
+
+  <section id="tributacao" data-slide class="presentation-slide decision-stage" aria-label="Comparativo executivo de tributos" hidden>
+    <aside class="controls fixed-facts" aria-label="Dados da compet&#234;ncia">
+        <h2>Novembro/2026</h2>
+        <dl class="fixed-facts-list">
+          <div class="field"><dt>Faturamento apurado</dt><dd class="control-value" id="monthlyValue"></dd></div>
+          <div class="field"><dt>Cirurgias</dt><dd class="control-value" id="surgeryValue"></dd></div>
+          <div class="field"><dt>Consultas</dt><dd class="control-value" id="consultValue"></dd></div>
+        </dl>
+        <button type="button" id="productsToggle" class="products-button" aria-haspopup="dialog">Ver mem&#243;ria de c&#225;lculo</button>
+      </aside>
+
+    <div class="comparison-stage">
+      <div class="comparison-heading">
+        <h2>Simples Nacional vs. Lucro Presumido</h2>
+      </div>
+
+      <!-- Comparação com composição do recolhimento por fora. -->
+      <figure class="chart3d" aria-label="Comparação visual dos totais mensais"><div class="columns"><div class="column-group integral"><div class="column-label"><h3>Simples Nacional</h3></div><div class="bar-space"><div class="tax-column" id="fullBar" style="--bar-height:139.45"><div class="column-total"><strong id="fullTotal">—</strong><span>/ mês</span><span class="column-rate" id="fullRate">4,50%</span></div></div></div><p class="chart-legend">DAS <strong id="fullDASshare">—</strong></p></div><div class="column-group external"><div class="column-label"><h3>Lucro Presumido</h3></div><div class="bar-space"><div class="tax-column" id="hybridBar" style="--bar-height:260"><div class="column-total"><strong id="hybridTotal">—</strong><span>/ mês</span><span class="column-rate" id="hybridRate">8,39%</span></div></div></div><p class="chart-legend"><span>IRPJ + CSLL <strong id="hybridBase">—</strong></span><span>PIS + Cofins + ISS <strong id="hybridRegular">—</strong></span></p></div></div><div class="chart-floor" aria-hidden="true"></div><figcaption class="estimate-note" id="scenarioLabel">Novembro/2026 · mesma receita</figcaption></figure>
+
+      <div class="decision-message">
+        <h3 id="decisionTitle">Impacto direto no caixa</h3>
+        <p id="decisionText">Presumido calculado × Simples simulado</p>
+        <strong id="monthlyGap">—</strong>
+      </div>
+
+      <div class="tax-detail">
+        <div>
+          <span>PIS + Cofins</span>
+          <strong id="cbsApplied">—</strong>
+          <small id="cbsAmount">—</small>
+        </div>
+        <div>
+          <span>ISS próprio</span>
+          <strong id="ibsApplied">—</strong>
+          <small id="ibsAmount">—</small>
+        </div>
+        <div>
+          <span>Fator R de referência</span>
+          <strong id="reductionValue">—</strong>
+          <small id="benefitProductHint">PGDAS-D da WC · 07/2026</small>
+        </div>
+      </div>
+      <p class="estimate-note">ISS lançado: R$ 970,80 · quitação não confirmada. Custos da WC fora da comparação isolada.</p>
+    </div>
+  </section>
+
+  <p id="statusText" class="sr-only" role="status" aria-live="polite"></p>
+
+  <!-- SLIDE 3: ONDE ENTRA CADA TRIBUTO -->
+  <section id="tributos" class="presentation-slide section-block" data-slide hidden><div class="section-heading"><h2>Composição dos Tributos</h2><p><span id="taxTableActivityRef">Anexo V</span> · receita <span id="taxTableMonthRef">—</span>.</p></div><div class="table-scroll" tabindex="0"><table class="tax-table"><thead><tr><th scope="col">Tributo</th><th scope="col">Simples Nacional<br>Alíquota efetiva</th><th scope="col">Valor no DAS</th><th scope="col">Lucro Presumido<br>Alíquota efetiva</th><th scope="col">Valor calculado</th><th scope="col">Forma de apuração</th></tr></thead><tbody id="taxRows"></tbody><tfoot><tr><th>Total mensal</th><td id="taxFullRate"></td><td id="taxFullAmount"></td><td id="taxHybridRate"></td><td id="taxHybridAmount"></td><td>DAS × apurações separadas</td></tr></tfoot></table></div><div class="tax-explanation"><p>Simples: DAS simulado. Presumido: ISS lançado; demais tributos calculados.</p></div></section>
+
+  <!-- SLIDE 4: IMPACTO NO CAIXA -->
+  <section id="alternativas" data-slide class="presentation-slide section-block" hidden><div class="section-heading"><h2>Impacto no Fluxo de Caixa</h2><p>Mesmo faturamento · Novembro/2026.<br>Trimestre e ano: projeções com mês constante, não valores pagos.</p></div><div class="table-scroll" tabindex="0"><table class="comparison-table"><thead><tr><th scope="col">Período</th><th scope="col">Simples Nacional</th><th scope="col">Lucro Presumido</th><th scope="col">Diferença</th><th scope="col">Redução %</th></tr></thead><tbody id="comparisonRows"></tbody></table></div><div class="regime-grid"><article><h3>Novembro/2026</h3><p>WAC: 5 NFS-e · R$ 48.540,00.</p></article><article><h3>ISS da competência</h3><p>R$ 970,80 · lançado, sem quitação confirmada.</p></article><article><h3>WAC + WC</h3><p>Consolidado pendente de folha e custos entre as empresas.</p></article></div><div class="period-note"><strong>Base de comparação</strong><p>RBT12 e FS12 da WC em julho/2026, usadas como referência.</p></div></section>
+
+  <!-- SLIDE 5: OPORTUNIDADES -->
+  <section id="oportunidades" data-slide class="presentation-slide section-block" hidden><div class="section-heading"><h2>Atividades e Bases de Cálculo</h2><p>Presunções por atividade · receita segregada.</p></div><div class="opportunity-list"><article><div><h3>Cirurgias</h3><span class="status">IRPJ 8% · CSLL 12%</span></div><p><strong id="oppSurgery">—</strong> em serviços.</p></article><article><div><h3>Consultas médicas</h3><span class="status">IRPJ e CSLL 32%</span></div><p><strong id="oppConsult">—</strong> em serviços.</p></article><article><div><h3>Fator R</h3><span class="status">Anexo III a partir de 28%</span></div><p><strong id="oppFactor">—</strong> na referência da WC · <strong id="oppAnnex">—</strong>.</p></article></div><button type="button" class="source-button" data-open-products>Ver memória de cálculo</button></section>
+
+  <!-- SLIDE 6: PLANO DE AÇÃO -->
+  <section id="atuacao" data-slide class="presentation-slide section-block" hidden><div class="section-heading"><h2>Estrutura da Operação</h2><p>WAC Cirurgias · Lucro Presumido.</p></div><div class="work-plan"><article><span class="step-num">ETAPA 1</span><h3>WAC Cirurgias</h3><p>Faturamento das atividades médicas.</p></article><article><span class="step-num">ETAPA 2</span><h3>WC Cirurgias</h3><p>Histórico de RBT12 e folha usado na simulação.</p></article><article><span class="step-num">ETAPA 3</span><h3>Consolidado</h3><p>Encargos e tributos entre empresas: pendentes.</p></article></div><div class="plan-forecast"><div><span>Receita mensal</span><strong><span id="planRevenue">—</span></strong></div><div><span>Simples Nacional</span><strong><span id="planRetail">—</span></strong></div><div><span>Lucro Presumido</span><strong><span id="planProduction">—</span></strong></div></div></section>
+
+  <!-- SLIDE 7: LEGISLAÇÃO -->
+  <section id="legislacao" class="presentation-slide section-block legal-slide" data-slide hidden><div class="section-heading"><h2>Legislação e Normas</h2><p>Fontes oficiais · apuração de novembro/2026.</p></div><div class="legal-grid"><article><span class="law-label">Presumido</span><h3>Presunção por atividade</h3><p>Cirurgias e consultas segregadas.</p><strong>8% / 12% · 32% / 32%</strong><a href="https://www.planalto.gov.br/ccivil_03/leis/l9249.htm" target="_blank" rel="noopener noreferrer">Lei 9.249/1995 · arts. 15 e 20</a></article><article><span class="law-label">Simples</span><h3>Anexos III e V</h3><p>RBT12 e folha de 12 meses.</p><strong>Fator R: 28%</strong><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm" target="_blank" rel="noopener noreferrer">LC 123/2006 · art. 18</a></article><article><span class="law-label">Anápolis</span><h3>ISS próprio</h3><p>Sem retenção nas notas.</p><strong>2% · R$ 970,80 lançado</strong><a href="https://dom.anapolis.go.gov.br/materias/113258" target="_blank" rel="noopener noreferrer">Calendário fiscal do município</a></article><article><span class="law-label">PIS e Cofins</span><h3>Tema 118 do STF</h3><p>Cenário separado de exclusão do ISS.</p><strong>Apuração não equivale a quitação</strong><a href="https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=2637509&numeroTema=118" target="_blank" rel="noopener noreferrer">STF · RE 592.616</a></article></div><button type="button" id="legalToggle" class="source-button">Ver fontes e premissas</button></section>
+</main>
+
+<!-- DIALOGS -->
+<dialog id="legalDialog" class="products-dialog" aria-labelledby="legalTitle"><div class="dialog-heading"><h2 id="legalTitle">Fontes e Premissas</h2><button type="button" id="closeLegal">Fechar</button></div><div class="detail-content"><p>WAC: cinco NFS-e de novembro/2026. ISS: lançamento no ISS.Net; quitação não confirmada.</p><p>Referência do Simples: PGDAS-D da WC, 07/2026. RBT12 R$ 412.800,00; folha R$ 64.004,73.</p><p>Presumido: bases reduzidas para cirurgias conforme informado pelo escritório. Adicional de IRPJ depende da base do trimestre. Projeções usam trimestre de três meses.</p><p>Reforma: dados de 2026, sem projeção de CBS/IBS não confirmados. <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener noreferrer">LC 214/2025</a>.</p></div></dialog>
+
+<dialog id="productsDialog" class="products-dialog" aria-labelledby="productsTitle"><div class="dialog-heading"><h2 id="productsTitle">Memória de Cálculo</h2><button type="button" id="closeProducts">Fechar</button></div><div class="detail-content"><p>Cirurgias: <strong id="memSurgery">—</strong> · IRPJ 8% e CSLL 12%.</p><p>Consultas: <strong id="memConsult">—</strong> · IRPJ e CSLL 32%.</p><p id="memFactor"></p><p id="memDelta"></p></div></dialog>
+
+<div class="mobile-summary" aria-label="Resumo do comparativo">
+  <div>
+    <span>Simples Nacional</span>
+    <strong id="mobileFull">—</strong>
+  </div>
+  <div>
+    <span>Lucro Presumido</span>
+    <strong id="mobileHybrid">—</strong>
+  </div>
+</div>
+
+<footer class="slide-controls">
+  <button type="button" id="prevSlide" aria-label="Slide anterior">← Anterior</button>
+  <div class="slide-indicator">
+    <span id="slideCount">1 / 7</span>
+    <strong id="slideTitle">1. Empresa & CNAEs</strong>
+  </div>
+  <button type="button" id="nextSlide" aria-label="Próximo slide">Próximo →</button>
+</footer>
+
+</body>
+</html>
